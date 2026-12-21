@@ -1,67 +1,46 @@
-# IndigoEcho — 2D Platformer
+IndigoEcho — 2D Платформер
+Высокопроизводительный 2D платформер, разработанный на .NET 9 и C#.
 
-A high-performance 2D platformer developed using **.NET 9** and **C#**.
+Особенности
+Плавное движение: отзывчивое управление для классического ощущения платформера.
+Управление сценами: поддержка нескольких игровых режимов (Меню, Игра, Победа, Проигрыш).
+Набор тестов: встроенные юнит-тесты для основной игровой логики.
+Инструмент создания скриншотов: захват моментов игры напрямую из консоли.
 
-## 🚀 Features
+Технологический стек
+Среда выполнения: .NET 9
+Язык: C#
+Платформа: Windows
 
-- **Smooth Movement:** Responsive controls for a classic platformer feel.
-- **Scene Management:** Support for multiple game modes (Menu, Play, Victory, Game Over).
-- **Testing Suite:** Built-in unit tests for core game logic.
-- **Screenshot Tool:** Capture gameplay moments directly from the console.
-
-## 🛠 Tech Stack
-
-- **Runtime:** .NET 9
-- **Language:** C#
-- **Platform:** Windows
-
-## 🎮 How to Run
-
-### Prerequisites
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) installed on your system.
-
-### 1. Fast Start (Directly from folder)
-Simply run the provided batch scripts:
-- `run.bat` — Launches the game menu.
-- `run_game.bat` — Starts directly at Level 1.
-- `run_menu.bat` — Launches the main menu.
-- `run_tests.bat` — Executes the unit tests.
-
-### 2. Command Line (dotnet CLI)
-Navigate to the project folder and run:
-```bash
+Как запустить
+Предварительные условия
+Установленный SDK .NET 9 в вашей системе.
+1. Быстрый запуск (напрямую из папки)
+Просто запустите предоставленные пакетные файлы:
+run.bat — Запуск игрового меню.
+run_game.bat — Запуск сразу на 1 уровне.
+run_menu.bat — Запуск главного меню.
+run_tests.bat — Запуск юнит-тестов.
+2. Командная строка (dotnet CLI)
+Перейдите в папку проекта и выполните:
 dotnet run --project IndigoEcho.csproj
-```
-
-### 3. Advanced Commands
-You can pass arguments to control the game state:
-```bash
-# Start directly in play mode
+3. Дополнительные команды
+Вы можете передавать аргументы для управления состоянием игры:
+# Запуск сразу в игровом режиме
 dotnet run --project IndigoEcho.csproj -- --scene play
-
-# Run tests
+# Запуск тестов
 dotnet run --project IndigoEcho.csproj -- --tests
-
-# Take a screenshot of the menu
+# Создание скриншота меню
 dotnet run --project IndigoEcho.csproj -- --screenshot menu.png --scene menu
-```
 
-## 🏗 Building the Project
-
-To build the solution, use:
-```bash
+Сборка проекта
+Чтобы собрать решение, используйте:
 dotnet build IndigoEcho.sln
-```
 
-## 🕹 Controls
-
-| Key | Action |
-|---|---|
-| **Arrows / WASD** | Movement |
-| **Space / Enter** | Jump |
-| **ESC / P** | Pause |
-| **F11** | Toggle Fullscreen |
-| **R** | Restart |
-
----
-*Developed as part of an OOP Coursework.*
+Управление
+Клавиша | Действие
+Стрелки / WASD | Движение
+Space / Enter | Прыжок
+ESC / P | Пауза
+F11 | Полноэкранный режим
+R | Рестарт
