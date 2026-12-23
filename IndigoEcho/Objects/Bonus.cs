@@ -5,7 +5,7 @@ using IndigoEcho.Core;
 
 namespace IndigoEcho.Objects
 {
-    public enum BonusType { Crystal, HealthPotion }
+    public enum BonusType { Crystal, HealthPotion, Shield }
 
     /// <summary>
     /// Собираемый предмет: кристалл или аптечка. Покачивается по синусоиде.
@@ -92,6 +92,30 @@ namespace IndigoEcho.Objects
                 g.DrawLine(pen, cx, cy + 1.5f, cx, cy + 11.5f);
                 g.DrawLine(pen, cx - 5f, cy + 6.5f, cx + 5f, cy + 6.5f);
             }
+            else if (Type == BonusType.Shield)
+            {
+                float pulse = 0.5f + 0.5f * MathF.Sin(_bobTimer * 1.8f);
+                float sx = dx + Width / 2f, sy = dy + Height / 2f;
+
+                // Внешнее голубое свечение
+                using (var halo = new SolidBrush(Color.FromArgb((int)(35 + 35 * pulse), 60, 220, 255)))
+                    g.FillEllipse(halo, sx - 22, sy - 22, 44, 44);
+                // Щит-сфера
+                using (var shield = new LinearGradientBrush(
+                    new RectangleF(sx - 14, sy - 14, 28, 28),
+                    Color.FromArgb(240, 100, 240, 255),
+                    Color.FromArgb(230, 30, 120, 200),
+                    45f))
+                    g.FillEllipse(shield, sx - 14, sy - 14, 28, 28);
+                // Блик
+                using (var shine = new SolidBrush(Color.FromArgb(180, 255, 255, 255)))
+                    g.FillEllipse(shine, sx - 5, sy - 6, 6, 4);
+                // Галочка
+                using var pen = new Pen(Color.FromArgb(240, 255, 255, 255), 2.2f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
+                float inner = 6f;
+                g.DrawLine(pen, sx - inner, sy, sx - 2f, sy + inner);
+                g.DrawLine(pen, sx - 2f, sy + inner, sx + inner, sy - inner);
+            }
 
             g.SmoothingMode = old;
         }
@@ -103,6 +127,7 @@ namespace IndigoEcho.Objects
             if (!IsActive) return;
             if (Type == BonusType.Crystal)  { p.AddScore(Value); p.AddCrystal(); }
             else if (Type == BonusType.HealthPotion) p.Heal(1);
+            else if (Type == BonusType.Shield) p.ActivateShield();
             IsActive = false;
         }
     }

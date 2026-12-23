@@ -303,6 +303,37 @@ namespace IndigoEcho.Core
 
             if (State != GameState.Playing || !p.IsActive) return;
 
+            // Столкновения со снарядами
+            foreach (var enemy in CurrentLevel.Enemies)
+            {
+                if (!enemy.IsActive) continue;
+                for (int i = enemy.Projectiles.Count - 1; i >= 0; i--)
+                {
+                    var proj = enemy.Projectiles[i];
+                    float projCx = proj.Position.X, projCy = proj.Position.Y;
+                    float projSize = proj.Size / 2f;
+                    Rectangle projRect = new Rectangle((int)(projCx - projSize), (int)(projCy - projSize), proj.Size, proj.Size);
+                    if (!p.BoundingBox.IntersectsWith(projRect)) continue;
+
+                    // Проверяем, не выпустил ли игрок снаряд — если да, то он не должен получать урон от своего
+                    if (p.IsActive)
+                    {
+                        bool took = p.TryTakeDamage(proj.Damage, projCx);
+                        if (took)
+                        {
+                            AudioManager.Instance.PlaySfx(Sfx.Hurt);
+                            Effects.Shake(4f, 0.2f);
+                            Effects.Burst(proj.Position, Color.FromArgb(255, 255, 120, 60), 8, 140f);
+                        }
+                    }
+
+                    proj.IsActive = false;
+                    enemy.Projectiles.RemoveAt(i);
+                }
+            }
+
+            if (State != GameState.Playing || !p.IsActive) return;
+
             // Бонусы
             foreach (var b in CurrentLevel.Bonuses)
             {

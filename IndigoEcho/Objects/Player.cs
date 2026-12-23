@@ -40,6 +40,8 @@ namespace IndigoEcho.Objects
 
         private float _invTimer;
         private const float InvDur = 1.5f;
+        private float _shieldTimer;
+        private const float ShieldDur = 5f;
 
         private float _coyoteTimer;
         private float _jumpBuffer;
@@ -49,6 +51,8 @@ namespace IndigoEcho.Objects
         private bool _dropRequested;
 
         public bool IsInvincible => _invTimer > 0f;
+        public bool IsShielded => _shieldTimer > 0f;
+        public float ShieldRatio => Math.Clamp(_shieldTimer / ShieldDur, 0f, 1f);
         public bool IsDroppingThrough => _dropTimer > 0f;
         public bool FacingRight => _facingRight;
         public float FacingX => _facingRight ? 1f : -1f;
@@ -76,6 +80,7 @@ namespace IndigoEcho.Objects
             if (!IsActive) return;
 
             if (_invTimer > 0f) _invTimer -= dt;
+            if (_shieldTimer > 0f) _shieldTimer -= dt;
             if (_coyoteTimer > 0f) _coyoteTimer -= dt;
             if (_jumpBuffer > 0f) _jumpBuffer -= dt;
             if (_dropTimer > 0f) _dropTimer -= dt;
@@ -206,6 +211,15 @@ namespace IndigoEcho.Objects
             float dx = Position.X - cam.X;
             float dy = Position.Y - cam.Y;
 
+            // Визуальный щит — полупрозрачное голубое свечение
+            if (IsShielded)
+            {
+                float pulse = 0.4f + 0.15f * MathF.Sin(_animTime * 4f);
+                using var shieldGlow = new SolidBrush(Color.FromArgb((int)(80 * ShieldRatio), 60, 220, 255));
+                float sdx = dx - 8f, sdy = dy - 8f, ssw = 64f + 16f, ssh = 64f + 16f;
+                g.FillEllipse(shieldGlow, sdx, sdy, ssw, ssh);
+            }
+
             Image? frame = (_walkFrames != null && _walkFrames.Length > 0)
                 ? _walkFrames[_frame % _walkFrames.Length]
                 : null;
@@ -249,7 +263,7 @@ namespace IndigoEcho.Objects
 
         public bool TryTakeDamage(int amount, float? sourceX = null)
         {
-            if (IsInvincible || !IsActive) return false;
+            if (IsInvincible || IsShielded || !IsActive) return false;
 
             Health -= amount;
             _invTimer = InvDur;
@@ -296,6 +310,9 @@ namespace IndigoEcho.Objects
         public void AddScore(int v) => Score += v;
         public void AddCrystal() => Crystals += 1;
 
+        /// <summary>Активирует щит (временно снимает весь урон).</summary>
+        public void ActivateShield() => _shieldTimer = ShieldDur;
+
         public void CarryProgressFrom(Player? previous)
         {
             if (previous == null) return;
@@ -326,6 +343,7 @@ namespace IndigoEcho.Objects
             _jumpWasHeld = false;
             _squash = 0f;
             _invTimer = InvDur;
+            _shieldTimer = 0f;
             _frame = 0;
         }
 

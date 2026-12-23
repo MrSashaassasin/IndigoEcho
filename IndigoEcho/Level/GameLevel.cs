@@ -181,6 +181,8 @@ namespace IndigoEcho.Level
 
             AddPotion(38, gSolid - 1);
             AddPotion(81, gSolid - 1);
+            AddShield(44, 11);
+            AddShield(65, 7);
 
             AddCheckpoint(40, gSolid);
             AddCheckpoint(80, gSolid);
@@ -260,6 +262,9 @@ namespace IndigoEcho.Level
             AddFlyingEnemy(85,  4, 80, 92);
             AddFlyingEnemy(95,  3, 90, 98);
 
+            AddArcherEnemy(35, gSolid, 32, 42);
+            AddArcherEnemy(75, gSolid, 72, 82);
+
             AddCrystals( 5, 12, 3);
             AddCrystals(12, 10, 3);
             AddCrystals(19,  8, 3);
@@ -281,6 +286,8 @@ namespace IndigoEcho.Level
 
             AddPotion(14, gSolid - 1);
             AddPotion(68, gSolid - 1);
+            AddShield(30, 5);
+            AddShield(53, 6);
 
             AddCheckpoint(33, gSolid);
             AddCheckpoint(66, gSolid);
@@ -331,6 +338,7 @@ namespace IndigoEcho.Level
 
             AddPotion(10, gSolid - 1);
             AddPotion(49, gSolid - 1);
+            AddShield(29, 3);
 
             for (int i = 0; i < 10; i++)
             {
@@ -347,6 +355,10 @@ namespace IndigoEcho.Level
 
             // Контрольная точка на вершине центральной площадки
             AddCheckpoint(29, 4);
+
+            // Два лучника на боковых лестницах
+            AddArcherEnemy(7, gSolid, 5, 15);
+            AddArcherEnemy(50, gSolid, 40, 55);
         }
 
         public void LoadDefault() => LoadLevel1();
@@ -390,6 +402,13 @@ namespace IndigoEcho.Level
                 BonusType.HealthPotion, null));
         }
 
+        private void AddShield(int col, int row)
+        {
+            Bonuses.Add(new Bonus(
+                new Vector2(col * TileSize, row * TileSize),
+                BonusType.Shield, null));
+        }
+
         private void AddCheckpoint(int col, int groundSolidRow)
         {
             float x = col * TileSize;
@@ -418,6 +437,19 @@ namespace IndigoEcho.Level
                 patrolLeftCol  * TileSize,
                 patrolRightCol * TileSize,
                 EnemyType.Flying, _enemyFlying);
+            Enemies.Add(e);
+        }
+
+        /// <summary>Добавляет лучника, который стреляет снарядами в сторону игрока.</summary>
+        private void AddArcherEnemy(int col, int groundSolidRow,
+                                    int patrolLeftCol, int patrolRightCol)
+        {
+            float startY = groundSolidRow * TileSize - 64;
+            var e = new Enemy(
+                new Vector2(col * TileSize, startY),
+                patrolLeftCol * TileSize,
+                patrolRightCol * TileSize,
+                EnemyType.Archer, _enemyGround);
             Enemies.Add(e);
         }
 
